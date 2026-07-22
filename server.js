@@ -2,7 +2,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -18,14 +18,20 @@ const MIME_TYPES = {
 };
 
 const server = http.createServer((req, res) => {
-  // Normalize URL to prevent directory traversal
+  // Normalize URL
   let safeUrl = req.url.split('?')[0];
   if (safeUrl === '/') safeUrl = '/index.html';
   
-  const filePath = path.join(__dirname, safeUrl);
+  // Resolve path
+  const filePath = path.resolve(path.join(__dirname, safeUrl));
+  const baseDir = path.resolve(__dirname);
 
-  // Check if file is inside the project directory
-  if (!filePath.startsWith(__dirname)) {
+  // Case-insensitive prefix check for Windows compatibility
+  const isInside = filePath.toLowerCase().startsWith(baseDir.toLowerCase());
+
+  console.log(`[Request] ${req.method} ${req.url} -> Resolved: ${filePath} (Authorized: ${isInside})`);
+
+  if (!isInside) {
     res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
     res.end('Access Denied');
     return;
@@ -36,8 +42,8 @@ const server = http.createServer((req, res) => {
 
   fs.readFile(filePath, (err, content) => {
     if (err) {
+      console.log(`[Error] File not found or readable: ${filePath} (Error: ${err.code})`);
       if (err.code === 'ENOENT') {
-        // Serve index.html for client-side routing, or show 404
         res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
         res.end('404 Not Found');
       } else {
