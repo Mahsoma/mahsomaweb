@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#1E60D5">
+  <meta name="description" content="Farmcy — تطبيق ذكي لتحليل البشرة وتقديم توصيات علمية للعناية بالجلد. مصمم لمساعدة الصيادلة والعملاء.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  
+  <title>Farmcy — تحليل البشرة الذكي 🤍</title>
+  
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🤍</text></svg>">
+</head>
+<body>
+  <div id="app">
+
+    <!-- ════════════════════════════════════════
+         SPLASH SCREEN
+         ════════════════════════════════════════ -->
+    <div id="splash-screen" class="splash-screen">
+      <div class="splash-particles">
+        <div class="splash-particle"></div>
+        <div class="splash-particle"></div>
+        <div class="splash-particle"></div>
+        <div class="splash-particle"></div>
+        <div class="splash-particle"></div>
+        <div class="splash-particle"></div>
+        <div class="splash-particle"></div>
+        <div class="splash-particle"></div>
+      </div>
+      <div class="splash-content">
+        <div class="splash-heart">🤍</div>
+        <div class="splash-logo">Farmcy</div>
+        <div class="splash-tagline">تحليل البشرة الذكي</div>
+      </div>
+      <div class="splash-loader">
+        <div class="splash-loader-bar"></div>
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════════════
+         HOME SCREEN
+         ════════════════════════════════════════ -->
+    <section id="home-screen" class="screen home-screen active">
+      <!-- Hero -->
+      <div class="home-hero">
+        <div class="home-brand">
+          <span class="home-brand-heart">🤍</span>
+          <span class="home-brand-name">Farmcy</span>
+        </div>
+        <div class="home-greeting">
+          <h1>مرحباً بك 👋</h1>
+          <p>دعنا نحلل بشرتك ونقدم لك روتين عناية مخصص بناءً على احتياجاتك</p>
+        </div>
+      </div>
+
+      <!-- Scan CTA -->
+      <div class="scan-cta" id="scan-cta" role="button" tabindex="0">
+        <div class="scan-cta-icon">📸</div>
+        <div class="scan-cta-text">
+          <h3>فحص البشرة بالكاميرا</h3>
+          <p>التقط صورة لوجهك لتحليل مخصص</p>
+        </div>
+        <span class="scan-cta-arrow">←</span>
+      </div>
+
+      <!-- Section Title -->
+      <div class="section-title">
+        <h2>اختر مشاكل بشرتك</h2>
+        <p>يمكنك اختيار أكثر من مشكلة للحصول على تحليل شامل</p>
+      </div>
+
+      <!-- Concerns Grid -->
+      <div class="concerns-grid" id="concerns-grid">
+        <!-- Cards rendered by JS -->
+      </div>
+
+      <!-- Analyze Button -->
+      <div class="analyze-section">
+        <button class="btn-start-analysis" id="btn-start-analysis">
+          <span>🔬</span>
+          <span>تحليل البشرة</span>
+          <span class="selected-count" id="selected-count"></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════
+         CAMERA SCREEN
+         ════════════════════════════════════════ -->
+    <section id="camera-screen" class="screen camera-screen">
+      <div class="camera-container">
+        <!-- Video Feed -->
+        <video id="camera-feed" class="camera-feed" autoplay playsinline muted></video>
+        
+        <!-- Captured Image -->
+        <img id="camera-captured" class="camera-captured" alt="صورة ملتقطة">
+        
+        <!-- Hidden Canvas for capture -->
+        <canvas id="camera-canvas" style="display:none;"></canvas>
+
+        <!-- Overlay with oval frame -->
+        <div class="camera-overlay">
+          <svg viewBox="0 0 480 850" preserveAspectRatio="none">
+            <defs>
+              <mask id="oval-mask">
+                <rect width="100%" height="100%" fill="white"/>
+                <ellipse cx="240" cy="370" rx="130" ry="170" fill="black"/>
+              </mask>
+            </defs>
+            <rect width="100%" height="100%" fill="rgba(0,0,0,0.55)" mask="url(#oval-mask)"/>
+          </svg>
+        </div>
+
+        <!-- Scan Frame -->
+        <div class="scan-frame">
+          <div class="scan-frame-border"></div>
+          <div class="scan-corner top-right"></div>
+          <div class="scan-corner top-left"></div>
+          <div class="scan-corner bottom-right"></div>
+          <div class="scan-corner bottom-left"></div>
+        </div>
+
+        <!-- Scan Line -->
+        <div class="scan-line" id="scan-line"></div>
+
+        <!-- Header -->
+        <div class="camera-header">
+          <button class="camera-close" id="camera-close" aria-label="إغلاق الكاميرا">✕</button>
+          <h3>فحص البشرة</h3>
+          <div style="width: 36px;"></div>
+        </div>
+
+        <!-- Guide Text -->
+        <div class="camera-guide">ضع وجهك داخل الإطار البيضاوي</div>
+
+        <!-- Capture Controls -->
+        <div class="camera-controls">
+          <button class="btn-capture" id="btn-capture" aria-label="التقاط صورة"></button>
+        </div>
+
+        <!-- Post-Capture Controls -->
+        <div class="post-capture-controls">
+          <div class="post-capture-actions">
+            <button class="btn-retake" id="btn-retake">↻ إعادة التقاط</button>
+            <button class="btn-analyze" id="btn-camera-analyze">تحليل الصورة ←</button>
+          </div>
+        </div>
+
+        <!-- Scanning Overlay -->
+        <div class="camera-scanning-overlay" id="scanning-overlay">
+          <div class="spinner"></div>
+          <div class="scanning-text">جاري تحليل الصورة...</div>
+          <div class="scanning-progress">
+            <div class="scanning-progress-bar" id="scanning-progress-bar"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════
+         ANALYZING SCREEN
+         ════════════════════════════════════════ -->
+    <section id="analyzing-screen" class="screen analyzing-screen">
+      <div class="analyzing-visual">
+        <div class="analyzing-ring"></div>
+        <div class="analyzing-ring"></div>
+        <div class="analyzing-icon">🧬</div>
+      </div>
+      <div class="analyzing-text">
+        <h2>جاري تحليل بشرتك</h2>
+        <p>نقوم بمطابقة بياناتك مع قاعدة البيانات الطبية</p>
+      </div>
+      <div class="analyzing-steps" id="analyzing-steps">
+        <!-- Steps rendered by JS -->
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════
+         REPORT SCREEN
+         ════════════════════════════════════════ -->
+    <section id="report-screen" class="screen report-screen">
+      <!-- Report Header -->
+      <div class="report-header-section">
+        <div class="report-nav">
+          <button class="btn-back" id="report-back" aria-label="رجوع">→</button>
+          <span class="report-nav-title">تقرير التحليل</span>
+          <div class="report-nav-actions">
+            <button id="report-share" aria-label="مشاركة">📤</button>
+            <button id="report-print" aria-label="طباعة">🖨️</button>
+          </div>
+        </div>
+        <div class="report-summary-card">
+          <div class="report-summary-icon">📋</div>
+          <h2>نتائج تحليل البشرة</h2>
+          <div class="report-skin-type">
+            <span>🧬</span>
+            <span id="report-skin-type">—</span>
+          </div>
+          <div class="report-concerns-tags" id="report-concern-tags">
+            <!-- Tags rendered by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Report Body -->
+      <div class="report-body">
+
+        <!-- Section 1: Causes -->
+        <div class="report-section" id="section-causes">
+          <div class="report-section-header">
+            <div class="report-section-icon causes">🔍</div>
+            <span class="report-section-title">تفكيك الأسباب</span>
+          </div>
+          <div class="causes-list" id="report-causes">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Section 2: Ingredients -->
+        <div class="report-section" id="section-ingredients">
+          <div class="report-section-header">
+            <div class="report-section-icon ingredients">💊</div>
+            <span class="report-section-title">المكونات الفعالة الموصى بها</span>
+          </div>
+          <div class="ingredients-grid" id="report-ingredients">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Section 3: Routine -->
+        <div class="report-section" id="section-routine">
+          <div class="report-section-header">
+            <div class="report-section-icon routine">🧴</div>
+            <span class="report-section-title">الروتين اليومي المخصص</span>
+          </div>
+          <div class="routine-container">
+            <!-- Morning -->
+            <div class="routine-block">
+              <div class="routine-time">
+                <div class="routine-time-icon morning">☀️</div>
+                <span class="routine-time-label">الروتين الصباحي</span>
+              </div>
+              <div class="routine-steps" id="report-routine-morning">
+                <!-- Rendered by JS -->
+              </div>
+            </div>
+            <!-- Evening -->
+            <div class="routine-block">
+              <div class="routine-time">
+                <div class="routine-time-icon evening">🌙</div>
+                <span class="routine-time-label">الروتين المسائي</span>
+              </div>
+              <div class="routine-steps" id="report-routine-evening">
+                <!-- Rendered by JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 4: Pharmacist Notes -->
+        <div class="report-section" id="section-notes">
+          <div class="report-section-header">
+            <div class="report-section-icon notes">⚕️</div>
+            <span class="report-section-title">ملاحظات مهمة للصيدلي</span>
+          </div>
+          <div class="notes-list" id="report-notes">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Report Footer -->
+      <div class="report-footer">
+        <button class="btn-new-analysis" id="btn-new-analysis">
+          <span>🔄</span>
+          <span>تحليل جديد</span>
+        </button>
+        <div class="report-disclaimer">
+          <p>⚕️ هذا التقرير للإرشاد فقط ولا يغني عن استشارة طبيب الجلدية. Farmcy 🤍</p>
+          <p id="report-timestamp" style="margin-top: 4px; font-size: 0.7rem;"></p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/splash.js"></script>
+  <script src="js/camera.js"></script>
+  <script src="js/concerns.js"></script>
+  <script src="js/analyzer.js"></script>
+  <script src="js/report.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

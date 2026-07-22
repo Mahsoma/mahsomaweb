@@ -1,0 +1,346 @@
+/* ============================================
+   Farmcy — Camera Scan Page Styles
+   ============================================ */
+
+.camera-screen {
+  background: var(--gray-900);
+  position: relative;
+}
+
+/* ─── Camera Feed ─── */
+.camera-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.camera-feed {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1); /* Mirror for front camera */
+}
+
+.camera-captured {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: none;
+  transform: scaleX(-1);
+}
+
+.camera-captured.show {
+  display: block;
+}
+
+.camera-feed.hidden {
+  display: none;
+}
+
+/* ─── Overlay ─── */
+.camera-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* ─── SVG Overlay for oval cutout ─── */
+.camera-overlay svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* ─── Oval Frame ─── */
+.scan-frame {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -55%);
+  width: 260px;
+  height: 340px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.scan-frame-border {
+  position: absolute;
+  inset: 0;
+  border: 3px solid var(--baby-blue);
+  border-radius: 50%;
+  box-shadow: 0 0 25px var(--baby-blue-glow),
+              0 0 50px rgba(137, 207, 240, 0.15),
+              inset 0 0 25px rgba(137, 207, 240, 0.08);
+  animation: framePulse 3s ease-in-out infinite;
+}
+
+@keyframes framePulse {
+  0%, 100% { 
+    box-shadow: 0 0 25px var(--baby-blue-glow),
+                0 0 50px rgba(137, 207, 240, 0.15),
+                inset 0 0 25px rgba(137, 207, 240, 0.08);
+  }
+  50% { 
+    box-shadow: 0 0 35px var(--baby-blue-glow),
+                0 0 70px rgba(137, 207, 240, 0.2),
+                inset 0 0 35px rgba(137, 207, 240, 0.12);
+  }
+}
+
+/* ─── Corner Markers ─── */
+.scan-corner {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border-color: var(--baby-blue);
+  border-style: solid;
+  border-width: 0;
+}
+
+.scan-corner.top-right { top: 15px; right: 20px; border-top-width: 3px; border-right-width: 3px; border-radius: 0 12px 0 0; }
+.scan-corner.top-left { top: 15px; left: 20px; border-top-width: 3px; border-left-width: 3px; border-radius: 12px 0 0 0; }
+.scan-corner.bottom-right { bottom: 15px; right: 20px; border-bottom-width: 3px; border-right-width: 3px; border-radius: 0 0 12px 0; }
+.scan-corner.bottom-left { bottom: 15px; left: 20px; border-bottom-width: 3px; border-left-width: 3px; border-radius: 0 0 0 12px; }
+
+/* ─── Scan Line ─── */
+.scan-line {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  height: 2px;
+  background: linear-gradient(90deg, 
+    transparent, 
+    var(--baby-blue) 20%, 
+    rgba(137, 207, 240, 0.9) 50%, 
+    var(--baby-blue) 80%, 
+    transparent
+  );
+  box-shadow: 0 0 12px var(--baby-blue-glow),
+              0 0 24px rgba(137, 207, 240, 0.2);
+  z-index: 4;
+  animation: scanMove 2.5s ease-in-out infinite;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.scan-line.active {
+  opacity: 1;
+}
+
+@keyframes scanMove {
+  0% { top: 12%; }
+  50% { top: 82%; }
+  100% { top: 12%; }
+}
+
+/* ─── Camera Header ─── */
+.camera-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: var(--space-4) var(--space-5);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 5;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.5), transparent);
+}
+
+.camera-header h3 {
+  color: var(--white);
+  font-size: var(--text-base);
+  font-weight: var(--font-semibold);
+  text-shadow: 0 1px 4px rgba(0,0,0,0.3);
+}
+
+.camera-close {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--white);
+  font-size: var(--text-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-smooth);
+}
+
+.camera-close:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* ─── Guide Text ─── */
+.camera-guide {
+  position: absolute;
+  bottom: 160px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  text-align: center;
+  color: var(--white);
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  text-shadow: 0 2px 6px rgba(0,0,0,0.4);
+  white-space: nowrap;
+  opacity: 0.85;
+}
+
+/* ─── Camera Controls ─── */
+.camera-controls {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: var(--space-8) var(--space-6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  z-index: 5;
+  background: linear-gradient(to top, rgba(0,0,0,0.6), transparent);
+}
+
+/* Capture button */
+.btn-capture {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--white);
+  border: 4px solid rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  position: relative;
+  transition: all var(--duration-fast) var(--ease-smooth);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+.btn-capture::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  background: var(--white);
+  transition: all var(--duration-fast) var(--ease-smooth);
+}
+
+.btn-capture:hover {
+  transform: scale(1.05);
+}
+
+.btn-capture:active {
+  transform: scale(0.95);
+}
+
+.btn-capture:active::before {
+  background: var(--gray-200);
+}
+
+/* ─── Post-Capture Controls ─── */
+.post-capture-controls {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: var(--space-6);
+  display: none;
+  gap: var(--space-4);
+  z-index: 5;
+  background: linear-gradient(to top, rgba(0,0,0,0.7) 60%, transparent);
+}
+
+.post-capture-controls.show {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: slideUp var(--duration-slow) var(--ease-bounce);
+}
+
+.post-capture-actions {
+  display: flex;
+  gap: var(--space-4);
+  width: 100%;
+}
+
+.btn-retake,
+.btn-analyze {
+  flex: 1;
+  padding: var(--space-4);
+  border-radius: var(--radius-xl);
+  font-family: var(--font-ar);
+  font-size: var(--text-base);
+  font-weight: var(--font-semibold);
+  cursor: pointer;
+  border: none;
+  transition: all var(--duration-normal) var(--ease-smooth);
+}
+
+.btn-retake {
+  background: rgba(255, 255, 255, 0.15);
+  color: var(--white);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(8px);
+}
+
+.btn-retake:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.btn-analyze {
+  background: linear-gradient(135deg, var(--royal-blue), var(--royal-blue-light));
+  color: var(--white);
+  box-shadow: 0 4px 20px rgba(30, 96, 213, 0.4);
+}
+
+.btn-analyze:hover {
+  box-shadow: 0 6px 25px rgba(30, 96, 213, 0.55);
+  transform: translateY(-1px);
+}
+
+/* ─── Scanning State ─── */
+.camera-scanning-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.3);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: var(--space-4);
+  z-index: 6;
+}
+
+.camera-scanning-overlay.show {
+  display: flex;
+  animation: fadeIn var(--duration-normal) var(--ease-smooth);
+}
+
+.scanning-text {
+  color: var(--white);
+  font-size: var(--text-lg);
+  font-weight: var(--font-semibold);
+  text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+
+.scanning-progress {
+  width: 180px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.scanning-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--baby-blue), var(--white));
+  border-radius: var(--radius-full);
+  transition: width 0.3s linear;
+}

@@ -1,0 +1,429 @@
+/* ============================================
+   Farmcy — Skin Concern Cards Styles
+   ============================================ */
+
+/* ─── Home Screen ─── */
+.home-screen {
+  background: var(--off-white);
+}
+
+.home-hero {
+  background: linear-gradient(160deg, var(--royal-blue-light) 0%, var(--royal-blue) 50%, var(--royal-blue-dark) 100%);
+  padding: var(--space-8) var(--space-6) var(--space-10);
+  border-radius: 0 0 var(--radius-3xl) var(--radius-3xl);
+  position: relative;
+  overflow: hidden;
+}
+
+.home-hero::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -30%;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.home-hero::after {
+  content: '';
+  position: absolute;
+  bottom: -40%;
+  left: -20%;
+  width: 250px;
+  height: 250px;
+  background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.home-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-6);
+  position: relative;
+  z-index: 1;
+}
+
+.home-brand-heart {
+  font-size: 1.4rem;
+}
+
+.home-brand-name {
+  font-family: var(--font-en);
+  font-size: var(--text-xl);
+  font-weight: var(--font-bold);
+  color: var(--white);
+  letter-spacing: 1px;
+}
+
+.home-greeting {
+  position: relative;
+  z-index: 1;
+}
+
+.home-greeting h1 {
+  color: var(--white);
+  font-size: var(--text-2xl);
+  font-weight: var(--font-bold);
+  margin-bottom: var(--space-2);
+}
+
+.home-greeting p {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+}
+
+/* ─── Scan CTA ─── */
+.scan-cta {
+  margin: calc(-1 * var(--space-6)) var(--space-5) var(--space-6);
+  padding: var(--space-5);
+  background: var(--white);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  cursor: pointer;
+  transition: all var(--duration-normal) var(--ease-smooth);
+  position: relative;
+  z-index: 2;
+  border: 1px solid var(--gray-100);
+}
+
+.scan-cta:hover {
+  box-shadow: var(--shadow-xl);
+  transform: translateY(-2px);
+}
+
+.scan-cta:active {
+  transform: translateY(0) scale(0.99);
+}
+
+.scan-cta-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, var(--royal-blue), var(--royal-blue-light));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(30, 96, 213, 0.25);
+}
+
+.scan-cta-text {
+  flex: 1;
+}
+
+.scan-cta-text h3 {
+  font-size: var(--text-base);
+  font-weight: var(--font-bold);
+  color: var(--gray-900);
+  margin-bottom: 2px;
+}
+
+.scan-cta-text p {
+  font-size: var(--text-xs);
+  color: var(--gray-400);
+}
+
+.scan-cta-arrow {
+  font-size: var(--text-xl);
+  color: var(--gray-400);
+  transition: transform var(--duration-fast) var(--ease-smooth);
+}
+
+.scan-cta:hover .scan-cta-arrow {
+  transform: translateX(-4px);
+}
+
+/* ─── Section Title ─── */
+.section-title {
+  padding: 0 var(--space-5);
+  margin-bottom: var(--space-4);
+}
+
+.section-title h2 {
+  font-size: var(--text-lg);
+  font-weight: var(--font-bold);
+  color: var(--gray-800);
+  margin-bottom: 2px;
+}
+
+.section-title p {
+  font-size: var(--text-xs);
+  color: var(--gray-400);
+}
+
+/* ─── Concern Cards Grid ─── */
+.concerns-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-3);
+  padding: 0 var(--space-5) var(--space-4);
+}
+
+.concern-card {
+  position: relative;
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  cursor: pointer;
+  transition: all var(--duration-normal) var(--ease-smooth);
+  border: 2px solid transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 130px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.concern-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-lg);
+  opacity: 0;
+  transition: opacity var(--duration-normal) var(--ease-smooth);
+}
+
+.concern-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.concern-card:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.concern-card.selected {
+  border-color: currentColor;
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
+}
+
+.concern-card.selected::after {
+  content: '✓';
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: currentColor;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: bold;
+  animation: fadeInScale var(--duration-fast) var(--ease-bounce);
+}
+
+.concern-icon {
+  font-size: 2rem;
+  margin-bottom: var(--space-2);
+  transition: transform var(--duration-normal) var(--ease-bounce);
+}
+
+.concern-card:hover .concern-icon {
+  transform: scale(1.15);
+}
+
+.concern-name {
+  font-size: var(--text-sm);
+  font-weight: var(--font-bold);
+  margin-bottom: 2px;
+  line-height: 1.4;
+}
+
+.concern-name-en {
+  font-family: var(--font-en);
+  font-size: var(--text-xs);
+  opacity: 0.6;
+  direction: ltr;
+}
+
+/* ─── Individual Card Colors ─── */
+.concern-card[data-concern="acne"] {
+  background: var(--acne-bg);
+  color: var(--acne-fg);
+}
+
+.concern-card[data-concern="pigmentation"] {
+  background: var(--pigment-bg);
+  color: var(--pigment-fg);
+}
+
+.concern-card[data-concern="aging"] {
+  background: var(--aging-bg);
+  color: var(--aging-fg);
+}
+
+.concern-card[data-concern="barrier"] {
+  background: var(--barrier-bg);
+  color: var(--barrier-fg);
+}
+
+.concern-card[data-concern="hydration"] {
+  background: var(--hydration-bg);
+  color: var(--hydration-fg);
+}
+
+.concern-card[data-concern="undereye"] {
+  background: var(--undereye-bg);
+  color: var(--undereye-fg);
+}
+
+/* ─── Analyze Button ─── */
+.analyze-section {
+  padding: var(--space-4) var(--space-5) var(--space-8);
+  position: sticky;
+  bottom: 0;
+  background: linear-gradient(to top, var(--off-white) 70%, transparent);
+}
+
+.btn-start-analysis {
+  width: 100%;
+  padding: var(--space-4);
+  border-radius: var(--radius-2xl);
+  background: linear-gradient(135deg, var(--royal-blue), var(--royal-blue-dark));
+  color: var(--white);
+  border: none;
+  font-family: var(--font-ar);
+  font-size: var(--text-lg);
+  font-weight: var(--font-bold);
+  cursor: pointer;
+  transition: all var(--duration-normal) var(--ease-smooth);
+  box-shadow: 0 4px 20px rgba(30, 96, 213, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.btn-start-analysis.enabled {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.btn-start-analysis.enabled:hover {
+  box-shadow: 0 6px 25px rgba(30, 96, 213, 0.5);
+  transform: translateY(-2px);
+}
+
+.btn-start-analysis.enabled:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.selected-count {
+  font-size: var(--text-xs);
+  opacity: 0.8;
+  font-weight: var(--font-regular);
+}
+
+/* ─── Analyzing Screen ─── */
+.analyzing-screen {
+  background: linear-gradient(160deg, var(--royal-blue-light) 0%, var(--royal-blue) 50%, var(--royal-blue-dark) 100%);
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-6);
+}
+
+.analyzing-visual {
+  position: relative;
+  width: 140px;
+  height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.analyzing-ring {
+  position: absolute;
+  inset: 0;
+  border: 3px solid rgba(255, 255, 255, 0.15);
+  border-top-color: var(--white);
+  border-radius: 50%;
+  animation: spin 1.2s linear infinite;
+}
+
+.analyzing-ring:nth-child(2) {
+  inset: 12px;
+  border-top-color: var(--baby-blue);
+  animation-duration: 0.9s;
+  animation-direction: reverse;
+}
+
+.analyzing-icon {
+  font-size: 3rem;
+  animation: float 2s ease-in-out infinite;
+}
+
+.analyzing-text {
+  text-align: center;
+}
+
+.analyzing-text h2 {
+  color: var(--white);
+  font-size: var(--text-xl);
+  margin-bottom: var(--space-2);
+}
+
+.analyzing-text p {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: var(--text-sm);
+}
+
+.analyzing-steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: 80%;
+  max-width: 280px;
+}
+
+.analyzing-step {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: rgba(255, 255, 255, 0.5);
+  font-size: var(--text-sm);
+  transition: all var(--duration-normal) var(--ease-smooth);
+}
+
+.analyzing-step.active {
+  color: var(--white);
+}
+
+.analyzing-step.done {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.analyzing-step-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  flex-shrink: 0;
+  transition: all var(--duration-normal) var(--ease-smooth);
+}
+
+.analyzing-step.active .analyzing-step-icon {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.analyzing-step.done .analyzing-step-icon {
+  background: var(--success);
+}

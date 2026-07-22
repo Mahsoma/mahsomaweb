@@ -1,0 +1,10 @@
+{
+  "name": "farmcy",
+  "version": "1.0.0",
+  "description": "Farmcy — تطبيق تحليل البشرة والعناية بالجلد",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js"
+  }
+}

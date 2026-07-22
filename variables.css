@@ -1,0 +1,132 @@
+/* ============================================
+   Farmcy Design System — CSS Custom Properties
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* ─── Primary Colors ─── */
+  --royal-blue: #1E60D5;
+  --royal-blue-dark: #1549A8;
+  --royal-blue-light: #3A7AF2;
+  --baby-blue: #89CFF0;
+  --baby-blue-glow: rgba(137, 207, 240, 0.4);
+
+  /* ─── Neutral Palette ─── */
+  --white: #FFFFFF;
+  --off-white: #F8FAFC;
+  --gray-50: #F9FAFB;
+  --gray-100: #F3F4F6;
+  --gray-200: #E5E7EB;
+  --gray-300: #D1D5DB;
+  --gray-400: #9CA3AF;
+  --gray-500: #6B7280;
+  --gray-600: #4B5563;
+  --gray-700: #374151;
+  --gray-800: #1F2937;
+  --gray-900: #111827;
+
+  /* ─── Concern Card Colors ─── */
+  /* 1. Acne & Blemishes */
+  --acne-bg: #E8F5E9;
+  --acne-fg: #2E7D32;
+  --acne-accent: #43A047;
+
+  /* 2. Pigmentation & Tone */
+  --pigment-bg: #FFF3E0;
+  --pigment-fg: #E65100;
+  --pigment-accent: #FB8C00;
+
+  /* 3. Aging & Texture */
+  --aging-bg: #F3E5F5;
+  --aging-fg: #6A1B9A;
+  --aging-accent: #AB47BC;
+
+  /* 4. Barrier & Sensitivity */
+  --barrier-bg: #FFEBEE;
+  --barrier-fg: #C62828;
+  --barrier-accent: #EF5350;
+
+  /* 5. Hydration & Sebum */
+  --hydration-bg: #E0F7FA;
+  --hydration-fg: #00838F;
+  --hydration-accent: #26C6DA;
+
+  /* 6. Under-Eye Concerns */
+  --undereye-bg: #FDF5E6;
+  --undereye-fg: #8D6E63;
+  --undereye-accent: #A1887F;
+
+  /* ─── Semantic Colors ─── */
+  --success: #10B981;
+  --warning: #F59E0B;
+  --error: #EF4444;
+  --info: #3B82F6;
+
+  /* ─── Typography ─── */
+  --font-ar: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+  --font-en: 'Inter', 'Segoe UI', system-ui, sans-serif;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+  --text-5xl: 3rem;
+
+  --font-light: 300;
+  --font-regular: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
+  --font-extrabold: 800;
+
+  /* ─── Spacing ─── */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+
+  /* ─── Border Radius ─── */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 20px;
+  --radius-3xl: 24px;
+  --radius-full: 9999px;
+
+  /* ─── Shadows ─── */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.05);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+  --shadow-glow-blue: 0 0 30px rgba(30, 96, 213, 0.3);
+  --shadow-card-hover: 0 12px 28px rgba(0, 0, 0, 0.12);
+
+  /* ─── Transitions ─── */
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --duration-fast: 150ms;
+  --duration-normal: 300ms;
+  --duration-slow: 500ms;
+  --duration-slower: 700ms;
+
+  /* ─── Z-Index Scale ─── */
+  --z-base: 1;
+  --z-overlay: 10;
+  --z-modal: 100;
+  --z-splash: 1000;
+  --z-toast: 2000;
+}
